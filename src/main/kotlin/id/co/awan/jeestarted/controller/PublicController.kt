@@ -9,6 +9,7 @@ import jakarta.ws.rs.Path
 import jakarta.ws.rs.QueryParam
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
+import org.eclipse.microprofile.config.inject.ConfigProperty
 import org.jboss.logging.Logger
 
 @Path("/public")
@@ -19,10 +20,14 @@ class PublicController {
     @Inject
     private lateinit var jwtService: JwtService
 
+    @Inject
+    @ConfigProperty(name = "web3.mdw.master.key.wallet")
+    private lateinit var masterKeyWallet: String
+
     @GET
     @Path("/token")
     @Consumes(MediaType.APPLICATION_FORM_URLENCODED)
-    fun postJWT(@QueryParam("username") username: String, @QueryParam("password") password: String): Response? {
+    fun getJwt(@QueryParam("username") username: String, @QueryParam("password") password: String): Response? {
         log.info("Authenticating $username")
         try {
             log.info("Generating JWT for org.jboss.user $username")
@@ -36,6 +41,13 @@ class PublicController {
             log.info(e.message)
         }
         return Response.status(Response.Status.UNAUTHORIZED).build()
+    }
+
+    @GET
+    @Path("/master-key")
+    @Consumes(MediaType.APPLICATION_FORM_URLENCODED)
+    fun getprop(): Response? {
+        return Response.ok(masterKeyWallet).build();
     }
 
 }
