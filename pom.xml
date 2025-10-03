@@ -47,11 +47,6 @@
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>org.eclipse.microprofile.jwt</groupId>
-            <artifactId>microprofile-jwt-auth-api</artifactId> <!-- JWT Microprofile -->
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
             <groupId>jakarta.enterprise</groupId>
             <artifactId>jakarta.enterprise.cdi-api</artifactId> <!-- Inject CDI-->
             <scope>provided</scope>
@@ -66,6 +61,20 @@
             <artifactId>jakarta.persistence-api</artifactId> <!-- Hibernate -->
             <scope>provided</scope>
         </dependency>
+        <dependency>
+            <groupId>jakarta.json</groupId>
+            <artifactId>jakarta.json-api</artifactId> <!-- JSON -->
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.nimbusds</groupId>
+            <artifactId>nimbus-jose-jwt</artifactId> <!-- JWT -->
+            <version>${version.com.nimbusds.jose-jwt}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.parsson</groupId>
+            <artifactId>parsson</artifactId> <!-- JWT Impl -->
+        </dependency>
 
 
         <!-- Test dependencies -->
@@ -79,17 +88,6 @@
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-engine</artifactId> <!-- JUnit -->
             <version>${junit.version}</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>com.nimbusds</groupId>
-            <artifactId>nimbus-jose-jwt</artifactId> <!-- JWT -->
-            <version>${version.com.nimbusds.jose-jwt}</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.eclipse.parsson</groupId>
-            <artifactId>parsson</artifactId> <!-- JWT Impl -->
             <scope>test</scope>
         </dependency>
 

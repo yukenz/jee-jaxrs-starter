@@ -1,40 +1,53 @@
 package id.co.awan.jeestarted.controller
 
-import jakarta.annotation.security.RolesAllowed
-import jakarta.inject.Inject
+import com.nimbusds.jwt.JWTParser
 import jakarta.ws.rs.GET
+import jakarta.ws.rs.HeaderParam
 import jakarta.ws.rs.Path
 import jakarta.ws.rs.Produces
-import jakarta.ws.rs.core.Context
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
 import jakarta.ws.rs.core.SecurityContext
-import org.eclipse.microprofile.jwt.JsonWebToken
 import org.jboss.logging.Logger
-import java.security.Principal
-
+import java.text.ParseException
 
 @Path("/secured")
 class SecuredController {
 
-    final val log = Logger.getLogger(this.javaClass)
-
-    @Inject
-    private lateinit var jwt: JsonWebToken
-
+    private val log = Logger.getLogger(this::class.java);
 
     @GET
-    @RolesAllowed("Subscriber")
+    @Path("/admin")
     @Produces(MediaType.TEXT_PLAIN)
-    fun doGet(@Context ctx: SecurityContext): Response {
+    fun admin(): String {
+        return "Hello admin!"
+    }
 
+    @GET
+    @Path("/customer")
+    @Produces(MediaType.TEXT_PLAIN)
+    fun customer(securityContext: SecurityContext): String {
+        val userPrincipal = securityContext.userPrincipal
+        return "Hello ${userPrincipal.name}!"
+    }
 
-        val principal: Principal? = ctx.userPrincipal
-        val caller = if (principal == null) "anonymous" else principal.name
-
-        log.infof("%s has been authenticated", caller)
-
-        return Response.ok("Hello, $caller! You are authenticated.").build()
+    @GET
+    @Path("/claims")
+    @Produces(MediaType.TEXT_PLAIN)
+    fun claims(
+        @HeaderParam("Authorization") auth: String?
+    ): Response? {
+        if (auth != null && auth.startsWith("Bearer ")) {
+            try {
+                val j = JWTParser.parse(auth.substring(7))
+                return Response.ok(j.getJWTClaimsSet().getClaims())
+                    .build() //Note: nimbusds converts token expiration time to milliseconds
+            } catch (e: ParseException) {
+                log.warn(e.toString())
+                return Response.status(400).build()
+            }
+        }
+        return Response.noContent().build() //no jwt means no claims to extract
     }
 
 }

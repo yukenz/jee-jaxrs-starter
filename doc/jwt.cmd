@@ -4,7 +4,7 @@
 (Configuration ⇒ Subsystems ⇒ Security ⇒ Other Settings ⇒ Stores ⇒ Key Store)
 /subsystem=elytron/key-store=jwt-key-store:add(type="JKS", relative-to="jboss.server.config.dir", path="jwt.keystore", credential-reference={clear-text="secret"})
 /subsystem=elytron/key-store=jwt-key-store:generate-key-pair(alias=jwt-auth, algorithm=RSA, key-size=2048, validity=365, credential-reference={clear-text="secret"}, distinguished-name="CN=localhost")
-#/subsystem=elytron/key-store=jwt-key-store:export-certificate(alias=jwt-auth, path="jwt.keystore", relative-to="jboss.server.config.dir", pem=true)
+/subsystem=elytron/key-store=jwt-key-store:export-certificate(alias=jwt-auth, path="jwt.keystore", relative-to="jboss.server.config.dir", pem=true)
 /subsystem=elytron/key-store=jwt-key-store:store
 
 # Setup Token Realm

@@ -1,0 +1,41 @@
+package id.co.awan.jeestarted.controller
+
+import id.co.awan.jeestarted.service.JwtService
+import jakarta.inject.Inject
+import jakarta.json.Json
+import jakarta.ws.rs.Consumes
+import jakarta.ws.rs.GET
+import jakarta.ws.rs.Path
+import jakarta.ws.rs.QueryParam
+import jakarta.ws.rs.core.MediaType
+import jakarta.ws.rs.core.Response
+import org.jboss.logging.Logger
+
+@Path("/public")
+class PublicController {
+
+    private val log = Logger.getLogger(this::class.java);
+
+    @Inject
+    private lateinit var jwtService: JwtService
+
+    @GET
+    @Path("/token")
+    @Consumes(MediaType.APPLICATION_FORM_URLENCODED)
+    fun postJWT(@QueryParam("username") username: String, @QueryParam("password") password: String): Response? {
+        log.info("Authenticating $username")
+        try {
+            log.info("Generating JWT for org.jboss.user $username")
+            val token: String = jwtService.createJwt(username, "admin", "customer")
+            return Response.ok(
+                Json.createObjectBuilder()
+                    .add("token", token)
+                    .build()
+            ).build()
+        } catch (e: Exception) {
+            log.info(e.message)
+        }
+        return Response.status(Response.Status.UNAUTHORIZED).build()
+    }
+
+}
