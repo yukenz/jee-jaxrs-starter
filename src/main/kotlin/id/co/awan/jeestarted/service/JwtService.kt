@@ -19,15 +19,16 @@ class JwtService {
     private val AUDIENCE: String = "jwt-audience";
 
     fun getPrivateKey(): PrivateKey {
-        val configDir = System.getProperty("jboss.server.config.dir")
-        val keyStore = Path.of(configDir, "jwt.keystore")
-        val password = "secret".toCharArray()
+        val configDir = System.getProperty("jboss.home.dir")
+        val keyStore = Path.of(configDir, "stores","jwt.keystore")
+        val password = "Just4Dr3am".toCharArray()
+        val passwordAlias = "Just4N00b".toCharArray()
         val alias = "jwt-auth"
         try {
             Files.newInputStream(keyStore).use { `in` ->
-                val ks = KeyStore.getInstance("JKS")
+                val ks = KeyStore.getInstance("BKS")
                 ks.load(`in`, password)
-                val key = ks.getKey(alias, password)
+                val key = ks.getKey(alias, passwordAlias)
                 if (key is PrivateKey) {
                     return key
                 }

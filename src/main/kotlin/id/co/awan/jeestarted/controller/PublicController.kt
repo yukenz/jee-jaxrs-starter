@@ -9,6 +9,7 @@ import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
 import org.eclipse.microprofile.config.inject.ConfigProperty
 import org.jboss.logging.Logger
+import java.security.Security
 
 @Path("/public")
 class PublicController {
@@ -21,7 +22,7 @@ class PublicController {
     @Inject
     private lateinit var clientService: ClientService
 
-    @Inject
+//    @Inject
     @ConfigProperty(name = "web3.mdw.master.key.wallet")
     private lateinit var masterKeyWallet: String
 
@@ -57,6 +58,17 @@ class PublicController {
     fun restClient(): Response? {
         val ping = clientService.ping()
         return Response.ok(ping).build();
+    }
+
+    @GET
+    @Path("/sc-provicer")
+    @Produces(MediaType.APPLICATION_JSON)
+    fun scProv(): Response {
+
+        val securityProvidersName = Security.getProviders()
+            .map { it.name }
+
+        return Response.ok(securityProvidersName).build();
     }
 
 }
