@@ -1,0 +1,8 @@
+set PATH=C:\Program Files (x86)\VMware\VMware Workstation\bin\;C:\Windows\System32\HWAudioDriver;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Windows\system32\config\systemprofile\AppData\Local\Microsoft\WindowsApps;C:\Program Files\Google\Android\platform-tools;C:\Program Files\Maven\3.9.7\bin;C:\Program Files\Java\sapmachine-jdk-21.0.4\bin;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files\Amazon\AWSCLIV2\;C:\Program Files\Git\cmd;C:\Program Files\WireGuard\;C:\Program Files\dotnet\;C:\Program Files\k6\;C:\Program Files (x86)\HP\Common\HPDestPlgIn\;C:\Program Files\OpenSSL-Win64\bin;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\nodejs\;C:\Program Files\RedHat\Podman\;C:\Users\YUKENZ\.cargo\bin;C:\Users\YUKENZ\AppData\Local\Microsoft\WindowsApps;C:\Users\YUKENZ\.bin;C:\Program Files (x86)\HP\Common\HPDestPlgIn\;C:\Users\YUKENZ\AppData\Local\Programs\cursor\resources\app\bin;C:\Users\YUKENZ\.dotnet\tools;C:\Program Files\foundry;C:\Users\YUKENZ\AppData\Roaming\npm;C:\Users\YUKENZ\AppData\Local\JetBrains\Toolbox\scripts;
+set JAVA_HOME=C:\Program Files\Java\sapmachine-jdk-21.0.4
+set WFLY_HOME=C:\Program Files\Java\wildfly-37.0.1.Final
+cd %WFLY_HOME%\bin
+
+standalone --server-config=standalone-microprofile.xml --stability=experimental -b=127.0.0.1
+
+jboss-cli --controller=localhost:9990 --connect --user=admin
