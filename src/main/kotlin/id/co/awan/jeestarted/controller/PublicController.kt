@@ -1,12 +1,10 @@
 package id.co.awan.jeestarted.controller
 
+import id.co.awan.jeestarted.service.ClientService
 import id.co.awan.jeestarted.service.JwtService
 import jakarta.inject.Inject
 import jakarta.json.Json
-import jakarta.ws.rs.Consumes
-import jakarta.ws.rs.GET
-import jakarta.ws.rs.Path
-import jakarta.ws.rs.QueryParam
+import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
 import org.eclipse.microprofile.config.inject.ConfigProperty
@@ -19,6 +17,9 @@ class PublicController {
 
     @Inject
     private lateinit var jwtService: JwtService
+
+    @Inject
+    private lateinit var clientService: ClientService
 
     @Inject
     @ConfigProperty(name = "web3.mdw.master.key.wallet")
@@ -48,6 +49,14 @@ class PublicController {
     @Consumes(MediaType.APPLICATION_FORM_URLENCODED)
     fun getprop(): Response? {
         return Response.ok(masterKeyWallet).build();
+    }
+
+    @GET
+    @Path("/client")
+    @Produces(MediaType.APPLICATION_JSON)
+    fun restClient(): Response? {
+        val ping = clientService.ping()
+        return Response.ok(ping).build();
     }
 
 }
