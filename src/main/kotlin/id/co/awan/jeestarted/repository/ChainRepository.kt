@@ -4,6 +4,7 @@ import id.co.awan.jeestarted.model.Chain
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.persistence.EntityManager
 import jakarta.persistence.PersistenceContext
+import jakarta.transaction.Transactional
 
 
 @ApplicationScoped
@@ -13,8 +14,27 @@ class ChainRepository {
     private lateinit var em: EntityManager
 
 
-    fun findById(id: Long): Chain? {
+    fun findById(id: Long): Chain {
         return em.find(Chain::class.java, id)
+    }
+
+    @Transactional
+    fun insertChain(): Chain {
+
+        try {
+            val chain = Chain()
+            chain.id = "DSD"
+            chain.chainName = "DSD"
+            chain.tokenSymbol = "DSD"
+            chain.tokenName = "DSD"
+
+            em.persist(chain)
+
+            return chain
+        } catch (e: Exception) {
+            throw e
+        }
+
     }
 
     fun findAllOrderedByName(): MutableList<Chain> {

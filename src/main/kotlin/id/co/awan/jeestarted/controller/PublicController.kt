@@ -2,19 +2,21 @@ package id.co.awan.jeestarted.controller
 
 import id.co.awan.jeestarted.service.ClientService
 import id.co.awan.jeestarted.service.JwtService
+import jakarta.annotation.PostConstruct
 import jakarta.inject.Inject
 import jakarta.json.Json
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
-import org.eclipse.microprofile.config.inject.ConfigProperty
 import org.jboss.logging.Logger
 import java.security.Security
+
 
 @Path("/public")
 class PublicController {
 
-    private val log = Logger.getLogger(this::class.java);
+    @Inject
+    private lateinit var log: Logger
 
     @Inject
     private lateinit var jwtService: JwtService
@@ -22,9 +24,12 @@ class PublicController {
     @Inject
     private lateinit var clientService: ClientService
 
-//    @Inject
-    @ConfigProperty(name = "web3.mdw.master.key.wallet")
     private lateinit var masterKeyWallet: String
+
+    @PostConstruct
+    fun init() {
+        masterKeyWallet = System.getProperty("web3.mdw.master.key.wallet")
+    }
 
     @GET
     @Path("/token")
@@ -49,6 +54,7 @@ class PublicController {
     @Path("/master-key")
     @Consumes(MediaType.APPLICATION_FORM_URLENCODED)
     fun getprop(): Response? {
+        log.info("got $masterKeyWallet")
         return Response.ok(masterKeyWallet).build();
     }
 

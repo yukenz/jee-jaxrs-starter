@@ -36,16 +36,23 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
+            <dependency>
+                <groupId>org.junit</groupId>
+                <artifactId>junit-bom</artifactId>
+                <version>${junit.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
 
         </dependencies>
     </dependencyManagement>
 
     <dependencies>
-        <dependency>
-            <groupId>org.eclipse.microprofile.config</groupId>
-            <artifactId>microprofile-config-api</artifactId> <!-- Inject Config -->
-            <scope>provided</scope>
-        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>org.eclipse.microprofile.config</groupId>-->
+<!--            <artifactId>microprofile-config-api</artifactId> &lt;!&ndash; Inject Config &ndash;&gt;-->
+<!--            <scope>provided</scope>-->
+<!--        </dependency>-->
         <dependency>
             <groupId>org.jboss.logging</groupId>
             <artifactId>jboss-logging</artifactId> <!-- Logging -->
@@ -57,10 +64,20 @@
             <scope>provided</scope>
         </dependency>
         <dependency>
+            <groupId>jakarta.ejb</groupId>
+            <artifactId>jakarta.ejb-api</artifactId> <!-- EJB -->
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
             <groupId>jakarta.ws.rs</groupId>
             <artifactId>jakarta.ws.rs-api</artifactId> <!-- Rest -->
             <scope>provided</scope>
         </dependency>
+<!--        <dependency>-->
+<!--            <groupId>org.jboss.resteasy.microprofile</groupId>-->
+<!--            <artifactId>microprofile-rest-client</artifactId>  &lt;!&ndash; Microprofile Rest Client &ndash;&gt;-->
+<!--            <scope>provided</scope>-->
+<!--        </dependency>-->
         <dependency>
             <groupId>org.jboss.resteasy</groupId>
             <artifactId>resteasy-client</artifactId>  <!-- Rest Client -->
@@ -96,14 +113,7 @@
         <!-- Test dependencies -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter-api</artifactId> <!-- JUnit -->
-            <version>${junit.version}</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter-engine</artifactId> <!-- JUnit -->
-            <version>${junit.version}</version>
+            <artifactId>junit-jupiter</artifactId>
             <scope>test</scope>
         </dependency>
 
@@ -138,10 +148,11 @@
                 <configuration>
                     <version>${wildfly.version}</version>
                     <hostname>localhost</hostname>
-                    <port>9990</port>
+                    <port>9993</port>
                     <username>admin</username>
                     <password>manage</password>
                     <force>true</force>
+                    <protocol>https-remoting</protocol>
                 </configuration>
                 <executions>
                     <execution>
@@ -190,6 +201,8 @@
                     <pluginOptions>
                         <option>all-open:annotation=jakarta.ws.rs.Path</option>
                         <option>all-open:annotation=jakarta.ws.rs.ApplicationPath</option>
+                        <option>all-open:annotation=jakarta.ejb.Stateless</option>
+                        <option>all-open:annotation=jakarta.ejb.Stateful</option>
                         <option>all-open:annotation=jakarta.enterprise.context.RequestScoped</option>
                         <option>all-open:annotation=jakarta.enterprise.context.SessionScoped</option>
                         <option>all-open:annotation=jakarta.enterprise.context.ApplicationScoped</option>

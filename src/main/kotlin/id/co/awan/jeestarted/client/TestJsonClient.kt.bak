@@ -1,0 +1,23 @@
+package id.co.awan.jeestarted.client
+
+import jakarta.ws.rs.GET
+import jakarta.ws.rs.Path
+import jakarta.ws.rs.Produces
+import org.eclipse.microprofile.rest.client.inject.RegisterRestClient
+import java.util.concurrent.CompletionStage
+
+@RegisterRestClient
+@Path("/todo")
+interface TestJsonClient {
+
+    @GET
+    @Path("/1}")
+    @Produces("application/json")
+    fun getOne(): String
+
+    @GET
+    @Path("/1}")
+    @Produces("application/json")
+    fun getOneAsync(): CompletionStage<String>
+
+}

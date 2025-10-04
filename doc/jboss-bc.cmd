@@ -40,12 +40,16 @@ keytool -genkeypair -alias jbosskey -keyalg RSA -keysize 2048 -sigalg SHA256with
 keytool -certreq -alias jbosskey -sigalg SHA256withRSA -file ssl.csr -keystore ssl.bks -storetype BKS -providerpath "C:\Users\YUKENZ\Downloads\bouncycastle\bcprov-jdk18on-1.82.jar" -providerclass org.bouncycastle.jce.provider.BouncyCastleProvider  -J-cp -J"C:\Users\YUKENZ\Downloads\bouncycastle\bcprov-jdk18on-1.82.jar"
 
 # Import CA (root.cer)
-keytool -trustcacerts -importcert -alias rootca -file root.cer -keystore ssl.bks -storetype BKS -providerpath "C:\Users\YUKENZ\Downloads\bouncycastle\bcprov-jdk18on-1.82.jar" -providerclass org.bouncycastle.jce.provider.BouncyCastleProvider  -J-cp -J"C:\Users\YUKENZ\Downloads\bouncycastle\bcprov-jdk18on-1.82.jar"
+keytool -trustcacerts -importcert -alias rootca -file root.cer -keystore ssl.bks -storetype BKS -storepass SslN00b123 -providerpath "C:\Users\YUKENZ\Downloads\bouncycastle\bcprov-jdk18on-1.82.jar" -providerclass org.bouncycastle.jce.provider.BouncyCastleProvider  -J-cp -J"C:\Users\YUKENZ\Downloads\bouncycastle\bcprov-jdk18on-1.82.jar"
 
 # Sign CSR then get certchain.p7
 
 # Import Chain (certchain.p7)
 keytool -trustcacerts -importcert -alias jbosskey -file certchain.p7b -keystore ssl.bks -storetype BKS -storepass SslN00b123 -providerpath "C:\Users\YUKENZ\Downloads\bouncycastle\bcprov-jdk18on-1.82.jar" -providerclass org.bouncycastle.jce.provider.BouncyCastleProvider  -J-cp -J"C:\Users\YUKENZ\Downloads\bouncycastle\bcprov-jdk18on-1.82.jar"
+
+# Insert p7b to Trustore
+keytool -importcert -file ssl.cer -alias jbosskey -keystore ssl_truststore.jks -storetype JKS -storepass SslN00b123
+keytool -importcert -file ssl_ca.cer -alias rootca -keystore ssl_truststore.jks -storetype JKS -storepass SslN00b123
 
 # List
 keytool -list -v -keystore ssl.bks -storetype BKS -storepass SslN00b123 -providerpath "C:\Users\YUKENZ\Downloads\bouncycastle\bcprov-jdk18on-1.82.jar" -providerclass org.bouncycastle.jce.provider.BouncyCastleProvider  -J-cp -J"C:\Users\YUKENZ\Downloads\bouncycastle\bcprov-jdk18on-1.82.jar"

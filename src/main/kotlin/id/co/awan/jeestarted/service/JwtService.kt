@@ -20,7 +20,7 @@ class JwtService {
 
     fun getPrivateKey(): PrivateKey {
         val configDir = System.getProperty("jboss.home.dir")
-        val keyStore = Path.of(configDir, "stores","jwt.keystore")
+        val keyStore = Path.of(configDir, "stores","jwt.bks")
         val password = "Just4Dr3am".toCharArray()
         val passwordAlias = "Just4N00b".toCharArray()
         val alias = "jwt-auth"

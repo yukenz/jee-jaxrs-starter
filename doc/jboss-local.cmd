@@ -11,7 +11,8 @@ set JBOSS_HOME=C:\Program Files\Java\jboss-eap-8.1
 set JAVA_OPTS=-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=6005
 cd %JBOSS_HOME%\bin
 
-standalone --server-config=standalone-microprofile.xml --stability=experimental -b=127.0.0.1
+set JAVA_OPTS=
 standalone --server-config=standalone.xml --stability=experimental -b=127.0.0.1
+standalone --server-config=standalone-microprofile.xml --stability=experimental -b=127.0.0.1
 
 jboss-cli --controller=localhost:9990 --connect --user=admin

@@ -9,13 +9,14 @@ import org.jboss.resteasy.client.jaxrs.ResteasyClientBuilder
 import org.jboss.resteasy.client.jaxrs.engines.PassthroughTrustManager
 import java.net.URI
 import java.security.SecureRandom
+import java.util.concurrent.CompletableFuture
 import javax.net.ssl.SSLContext
 import javax.net.ssl.TrustManager
 
 @ApplicationScoped
 class ClientService {
 
-    fun ping(): String? {
+    fun ping(): String {
 
         val sslContext = SSLContext.getInstance("SSL")
         sslContext.init(
@@ -43,5 +44,26 @@ class ClientService {
 
         return asyncRequest.get()
     }
+
+//    fun ping2(): String {
+//
+//        val sslContext = SSLContext.getInstance("SSL")
+//        sslContext.init(
+//            null,
+//            arrayOf<TrustManager>(PassthroughTrustManager()),
+//            SecureRandom.getInstanceStrong()
+//        )
+//
+//        val client = RestClientBuilder.newBuilder()
+//            .sslContext(sslContext)
+//            .baseUrl(URI.create("https://jsonplaceholder.typicode.com").toURL())
+//            .build(TestJsonClient::class.java)
+//
+//        val result = client.getOneAsync().toCompletableFuture()
+//        CompletableFuture.allOf(result)
+//
+//        return result.get();
+//    }
+
 
 }

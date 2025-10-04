@@ -30,6 +30,7 @@
 @REM MAVEN_OPTS - parameters passed to the Java VM when running Maven
 @REM     e.g. to debug Maven itself, use
 @REM set MAVEN_OPTS=-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=8000
+set MAVEN_OPTS=-Djavax.net.ssl.trustStore="C:/Program Files/Java/jboss-eap-8.1/stores/ssl_truststore.jks" -Djavax.net.ssl.trustStorePassword=SslN00b123
 @REM MAVEN_SKIP_RC - flag to disable loading of mavenrc files
 @REM ----------------------------------------------------------------------------
 

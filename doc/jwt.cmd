@@ -25,16 +25,17 @@
 # Register Auth Factory to Undertow
 (Configuration ⇒ Subsystems ⇒ Web ⇒ Application Security Domain ⇒ other ⇒ HTTP Authentication Factory)
 batch
-/subsystem=undertow/application-security-domain=other:undefine-attribute(name=security-domain)
-/subsystem=undertow/application-security-domain=other:write-attribute(name=http-authentication-factory, value=JwtHttpAuthentication)
+/subsystem=undertow/application-security-domain=jaxrs-jwt:undefine-attribute(name=security-domain)
+/subsystem=undertow/application-security-domain=jaxrs-jwt:write-attribute(name=http-authentication-factory, value=JwtHttpAuthentication)
+/subsystem=undertow/application-security-domain=jaxrs-jwt:add(http-authentication-factory=JwtHttpAuthentication)
 run-batch
 
 ### Revert
 
 # Unregister Auth Factory to Undertow
 batch
-/subsystem=undertow/application-security-domain=other:undefine-attribute(name=http-authentication-factory)
-/subsystem=undertow/application-security-domain=other:write-attribute(name=security-domain,value=ApplicationDomain)
+/subsystem=undertow/application-security-domain=jaxrs-jwt:undefine-attribute(name=http-authentication-factory)
+/subsystem=undertow/application-security-domain=jaxrs-jwt:write-attribute(name=security-domain,value=ApplicationDomain)
 run-batch
 
 # Delete Auth Factory
