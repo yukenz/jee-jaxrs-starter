@@ -1,5 +1,7 @@
 package id.co.awan.jeestarted.controller
 
+import id.co.awan.jeestarted.event.publisher.ChainPublisher
+import id.co.awan.jeestarted.model.Chain
 import id.co.awan.jeestarted.service.ClientService
 import id.co.awan.jeestarted.service.JwtService
 import jakarta.annotation.PostConstruct
@@ -23,6 +25,9 @@ class PublicController {
 
     @Inject
     private lateinit var clientService: ClientService
+
+    @Inject
+    private lateinit var chainPublisher: ChainPublisher
 
     private lateinit var masterKeyWallet: String
 
@@ -64,6 +69,16 @@ class PublicController {
     fun restClient(): Response? {
         val ping = clientService.ping()
         return Response.ok(ping).build();
+    }
+
+    @GET
+    @Path("/publish")
+    @Produces(MediaType.APPLICATION_JSON)
+    fun publish(): Response? {
+        val chain = Chain()
+        chain.chainName = "Test"
+        chainPublisher.publish(chain)
+        return Response.ok("{}").build();
     }
 
     @GET

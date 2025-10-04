@@ -19,14 +19,14 @@ class ChainRepository {
     }
 
     @Transactional
-    fun insertChain(): Chain {
+    fun add(chain: Chain): Chain {
 
         try {
-            val chain = Chain()
-            chain.id = "DSD"
-            chain.chainName = "DSD"
-            chain.tokenSymbol = "DSD"
-            chain.tokenName = "DSD"
+//            val chain = Chain()
+//            chain.id = "DSD"
+//            chain.chainName = "DSD"
+//            chain.tokenSymbol = "DSD"
+//            chain.tokenName = "DSD"
 
             em.persist(chain)
 
