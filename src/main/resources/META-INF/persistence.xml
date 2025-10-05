@@ -9,9 +9,13 @@
         <jta-data-source>java:/datasources/PostgresDS</jta-data-source>
         <properties>
             <property name="hibernate.hbm2ddl.auto" value="validate"/>
-            <property name="hibernate.show_sql" value="true"/>
+<!--            <property name="hibernate.show_sql" value="true"/>-->
+            <property name="hibernate.format_sql" value="true"/>
+            <property name="hibernate.use_sql_comments" value="true"/>
+            <property name="hibernate.type" value="trace"/>
             <property name="hibernate.generate_statistics" value="true"/>
+            <property name="hibernate.session.events.log" value="true"/>
+<!--            <property name="hibernate.highlight_sql" value="true"/>-->
         </properties>
-
     </persistence-unit>
 </persistence>

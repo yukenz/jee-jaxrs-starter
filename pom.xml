@@ -15,7 +15,6 @@
         <maven.compiler.source>21</maven.compiler.source>
         <junit.version>5.10.2</junit.version>
         <kotlin.version>2.2.20</kotlin.version>
-        <wildfly-plugin.version>5.1.4.Final</wildfly-plugin.version>
         <wildfly.version>37.0.1.Final</wildfly.version>
         <version.com.nimbusds.jose-jwt>10.3.1</version.com.nimbusds.jose-jwt>
     </properties>
@@ -53,6 +52,11 @@
 <!--            <artifactId>microprofile-config-api</artifactId> &lt;!&ndash; Inject Config &ndash;&gt;-->
 <!--            <scope>provided</scope>-->
 <!--        </dependency>-->
+<!--        <dependency>-->
+<!--            <groupId>org.jboss.resteasy.microprofile</groupId>-->
+<!--            <artifactId>microprofile-rest-client</artifactId>  &lt;!&ndash; Microprofile Rest Client &ndash;&gt;-->
+<!--            <scope>provided</scope>-->
+<!--        </dependency>-->
         <dependency>
             <groupId>org.jboss.logging</groupId>
             <artifactId>jboss-logging</artifactId> <!-- Logging -->
@@ -73,11 +77,6 @@
             <artifactId>jakarta.ws.rs-api</artifactId> <!-- Rest -->
             <scope>provided</scope>
         </dependency>
-<!--        <dependency>-->
-<!--            <groupId>org.jboss.resteasy.microprofile</groupId>-->
-<!--            <artifactId>microprofile-rest-client</artifactId>  &lt;!&ndash; Microprofile Rest Client &ndash;&gt;-->
-<!--            <scope>provided</scope>-->
-<!--        </dependency>-->
         <dependency>
             <groupId>org.jboss.resteasy</groupId>
             <artifactId>resteasy-client</artifactId>  <!-- Rest Client -->
@@ -129,13 +128,13 @@
     <build>
         <sourceDirectory>${project.basedir}/src/main/kotlin</sourceDirectory>
         <testSourceDirectory>${project.basedir}/src/test/kotlin</testSourceDirectory>
-        <finalName>${project.artifactId}</finalName>
+<!--        <finalName>${project.artifactId}</finalName>-->
+        <finalName>ROOT</finalName>
         <pluginManagement>
             <plugins>
                 <plugin>
                     <groupId>org.wildfly.plugins</groupId>
                     <artifactId>wildfly-maven-plugin</artifactId>
-                    <version>${version.plugin.wildfly}</version>
                 </plugin>
             </plugins>
         </pluginManagement>
@@ -144,7 +143,6 @@
             <plugin>
                 <groupId>org.wildfly.plugins</groupId>
                 <artifactId>wildfly-maven-plugin</artifactId>
-                <version>${wildfly-plugin.version}</version>
                 <configuration>
                     <version>${wildfly.version}</version>
                     <hostname>localhost</hostname>

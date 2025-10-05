@@ -10,7 +10,6 @@
 # Setup Token Realm
 (Configuration ⇒ Subsystems ⇒ Security ⇒ Security Realms ⇒ Security Realms ⇒ Token Realm)
 /subsystem=elytron/token-realm=JwtRealm:add(jwt={issuer=["quickstart-jwt-issuer"], audience=["jwt-audience"], key-store=jwtKS, certificate="jwt-auth"}, principal-claim="sub")
-
 # Setup Security Domain
 (Configuration ⇒ Subsystems ⇒ Security ⇒ Other Settings ⇒ SSL ⇒ Security Domain)
 (Configuration ⇒ Subsystems ⇒ Security ⇒ Security Realms ⇒ Security Realms ⇒ Token Realm) = JwtRealm
@@ -20,14 +19,14 @@
 
 # Setup Auth Factory
 (Configuration ⇒ Subsystems ⇒ Security ⇒ Factories / Transformers ⇒ HTTP Factories ⇒ HTTP Authentication Factory)
-/subsystem=elytron/http-authentication-factory=JwtHttpAuthentication:add(security-domain=JwtDomain, http-server-mechanism-factory=global, mechanism-configurations=[{mechanism-name="BEARER_TOKEN", mechanism-realm-configurations=[{realm-name="JwtRealm"}]}])
+/subsystem=elytron/http-authentication-factory=jwt-http-authentication:add(security-domain=JwtDomain, http-server-mechanism-factory=global, mechanism-configurations=[{mechanism-name="BEARER_TOKEN", mechanism-realm-configurations=[{realm-name="JwtRealm"}]}])
 
 # Register Auth Factory to Undertow
 (Configuration ⇒ Subsystems ⇒ Web ⇒ Application Security Domain ⇒ other ⇒ HTTP Authentication Factory)
 batch
 /subsystem=undertow/application-security-domain=jaxrs-jwt:undefine-attribute(name=security-domain)
-/subsystem=undertow/application-security-domain=jaxrs-jwt:write-attribute(name=http-authentication-factory, value=JwtHttpAuthentication)
-/subsystem=undertow/application-security-domain=jaxrs-jwt:add(http-authentication-factory=JwtHttpAuthentication)
+/subsystem=undertow/application-security-domain=jaxrs-jwt:write-attribute(name=http-authentication-factory, value=jwt-http-authentication)
+/subsystem=undertow/application-security-domain=jaxrs-jwt:add(http-authentication-factory=jwt-http-authentication)
 run-batch
 
 ### Revert
@@ -39,7 +38,7 @@ batch
 run-batch
 
 # Delete Auth Factory
-/subsystem=elytron/http-authentication-factory=JwtHttpAuthentication:remove()
+/subsystem=elytron/http-authentication-factory=jwt-http-authentication:remove()
 
 # Delete Security Domain
 /subsystem=elytron/security-domain=JwtDomain:remove()
