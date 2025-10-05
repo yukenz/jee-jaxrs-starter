@@ -3,13 +3,15 @@ set JAVA_HOME=C:\Program Files\Java\sapmachine-jdk-21.0.4
 
 # Wildfly
 set WFLY_HOME=C:\Program Files\Java\wildfly-37.0.1.Final
-set JAVA_OPTS=-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=6005
 cd %WFLY_HOME%\bin
+set JAVA_OPTS=-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=6005
+jboss-cli.bat --connect
 
 # JBOSS
 set JBOSS_HOME=C:\Program Files\Java\jboss-eap-8.1
-set JAVA_OPTS=-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=6005
 cd %JBOSS_HOME%\bin
+set JAVA_OPTS=-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=6005
+jboss-cli.bat --connect
 
 set JAVA_OPTS=
 standalone --server-config=standalone.xml --stability=experimental -b=127.0.0.1
